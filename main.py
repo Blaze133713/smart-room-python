@@ -4,23 +4,23 @@
 # Temperature sensor
 temperature = 22
 
-print("=== Temperature Sensor ===")
-print("Current temperature:", temperature, "°C")
+print("=== Датчик температры ===")
+print("Текущая температура:", temperature, "°C")
 
 # Temperature events
 if temperature > 25:
-    print("Event: Temperature is too high!")
+    print("Событие: Температура слишком высокая!")
 elif temperature < 18:
-    print("Event: Temperature is too low!")
+    print("Событие: Температура слишком низкая!")
 else:
-    print("Event: Temperature is normal.")
+    print("Событие: Температура в норме.")
 
 # Motion sensor
 motion_detected = True
 
-print("\n=== Motion Sensor ===")
+print("\n=== Датчик движения ===")
 
 if motion_detected:
-    print("Event: Motion detected!")
+    print("Событие: Движение обноружено!")
 else:
-    print("Event: No motion detected.")
+    print("Событие: Движение не обноружено.")
