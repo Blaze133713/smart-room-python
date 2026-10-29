@@ -1,0 +1,125 @@
+class Device:
+    """Базовый класс для всех устройств в комнате."""
+    def __init__(self, name: str):
+        self.name = name
+        self.is_on = False
+
+    def turn_on(self):
+        self.is_on = True
+        print(f"[{self.name}] Устройство включено.")
+
+    def turn_off(self):
+        self.is_on = False
+        print(f"[{self.name}] Устройство выключено.")
+
+
+class Sensor:
+    """Базовый класс для датчиков в комнате (температура, освещенность и т.д.)."""
+    def __init__(self, name: str, value: float, unit: str):
+        self.name = name
+        self.value = value
+        self.unit = unit
+
+    def update_value(self, new_value: float):
+        """Обновить показания датчика."""
+        self.value = new_value
+        print(f"[Датчик {self.name}] Новое значение: {self.value} {self.unit}")
+
+
+class Room:
+    """Модель комнаты, содержащая устройства и датчики."""
+    def __init__(self, name: str):
+        self.name = name
+        self.devices = []
+        self.sensors = []
+
+    def add_device(self, device: Device):
+        self.devices.append(device)
+
+    def add_sensor(self, sensor: Sensor):
+        self.sensors.append(sensor)
+
+    def get_status(self):
+        """Возвращает текущее состояние комнаты для вывода."""
+        print(f"\n--- Состояние комнаты: {self.name} ---")
+        print("Устройства:")
+        for dev in self.devices:
+            status = "🟢 Включено" if dev.is_on else "🔴 Выключено"
+            print(f"  • {dev.name} — {status}")
+        
+        print("Датчики:")
+        for sen in self.sensors:
+            print(f"  • {sen.name}: {sen.value} {sen.unit}")
+        print("-" * 35)
+
+
+class SmartRoomController:
+    """Центральный контроллер умной комнаты (управляет логикой и связывает компоненты)."""
+    def __init__(self, room: Room):
+        self.room = room
+
+    def apply_mode(self, mode_name: str):
+        """Применяет сценарии (режимы) из 1-й недели через центральный контроллер."""
+        print(f"\n⚡ [Контроллер] Активация режима: «{mode_name}»...")
+        
+        if mode_name == "Рабочий режим":
+            # Находим нужные устройства по имени и настраиваем
+            for dev in self.room.devices:
+                if dev.name == "Основной свет":
+                    dev.turn_on()
+                elif dev.name == "RGB Подсветка":
+                    dev.turn_off()
+                elif dev.name == "Электронные шторы":
+                    dev.turn_off() # открыты / не закрыты
+        
+        elif mode_name == "Игровой режим":
+            for dev in self.room.devices:
+                if dev.name == "Основной свет":
+                    dev.turn_off()
+                elif dev.name == "RGB Подсветка":
+                    dev.turn_on()
+        
+        elif mode_name == "Релакс-режим":
+            for dev in self.room.devices:
+                if dev.name == "Основной свет":
+                    dev.turn_off()
+                elif dev.name == "RGB Подсветка":
+                    dev.turn_on()
+                elif dev.name == "Электронные шторы":
+                    dev.turn_on() # закрываем шторы
+                    
+        self.room.get_status()
+
+
+# --- Общая демонстрация (тестирование в VS Code) ---
+if __name__ == "__main__":
+    print("=== Инициализация системы 'Умная комната' (Неделя 3) ===")
+    
+    # 1. Создаем комнату
+    my_room = Room("Комната студента (19 лет)")
+
+    # 2. Создаем устройства (из 2-й недели)
+    main_light = Device("Основной свет")
+    rgb_backlight = Device("RGB Подсветка")
+    air_conditioner = Device("Кондиционер")
+    curtains = Device("Электронные шторы")
+
+    my_room.add_device(main_light)
+    my_room.add_device(rgb_backlight)
+    my_room.add_device(air_conditioner)
+    my_room.add_device(curtains)
+
+    # 3. Добавляем датчики
+    temp_sensor = Sensor("Датчик температуры", 22.5, "°C")
+    light_sensor = Sensor("Датчик освещенности", 450, "лк")
+    
+    my_room.add_sensor(temp_sensor)
+    my_room.add_sensor(light_sensor)
+
+    # 4. Создаем центральный контроллер
+    controller = SmartRoomController(my_room)
+
+    # 5. Сборная демонстрация режимов работы комнаты
+    controller.apply_mode("Рабочий режим")
+    controller.apply_mode("Игровой режим")
+    controller.apply_mode("Релакс-режим")
