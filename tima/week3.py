@@ -1,51 +1,46 @@
-# Week 3 - Smart Room
-# Participant 2: Sensors
+# Smart Room - Week 3
+# Kankozha Temirlan
+# Prototype and lighting configuration
 
-# Parent class
-class Sensor:
-    def __init__(self, name):
+import copy
+
+
+class LightConfig:
+    def __init__(self, name, brightness, settings):
         self.name = name
+        self.brightness = brightness
+        self.settings = settings
 
-    def get_reading(self):
-        pass
+    def clone(self):
+        return copy.deepcopy(self)
 
-
-# Temperature sensor
-class TemperatureSensor(Sensor):
-    def __init__(self, temperature):
-        super().__init__("Temperature Sensor")
-        self.temperature = temperature
-
-    def get_reading(self):
-        return self.temperature
+    def show_config(self):
+        print("Name:", self.name)
+        print("Brightness:", self.brightness, "%")
+        print("Color:", self.settings["color"])
+        print("Auto mode:", self.settings["auto_mode"])
 
 
-# Motion sensor
-class MotionSensor(Sensor):
-    def __init__(self, motion_detected):
-        super().__init__("Motion Sensor")
-        self.motion_detected = motion_detected
+print("=== SMART ROOM - WEEK 3 ===")
 
-    def get_reading(self):
-        return self.motion_detected
-
-
-# Create objects
-temperature_sensor = TemperatureSensor(22)
-motion_sensor = MotionSensor(True)
-
-# Display readings
-print("=== Smart Room Sensors ===")
-
-print(
-    temperature_sensor.name,
-    ":",
-    temperature_sensor.get_reading(),
-    "°C"
+original = LightConfig(
+    "Living Room Light",
+    70,
+    {
+        "color": "White",
+        "auto_mode": False
+    }
 )
 
-print(
-    motion_sensor.name,
-    ":",
-    motion_sensor.get_reading()
-)
+copied = original.clone()
+
+copied.name = "Bedroom Light"
+copied.brightness = 40
+copied.settings["color"] = "Yellow"
+copied.settings["auto_mode"] = True
+
+print("\nOriginal configuration:")
+original.show_config()
+
+print("\nCopied configuration:")
+copied.show_config()
