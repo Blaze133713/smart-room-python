@@ -1,26 +1,37 @@
-# Week 1 - Smart Room
-# Participant 2: Sensors
+# Smart Room - Week 1
+# Kankozha Temirlan
+# Lighting architecture
 
-# Temperature sensor
-temperature = 22
+class Light:
+    def __init__(self, name, light_type):
+        self.name = name
+        self.light_type = light_type
+        self.is_on = False
 
-print("=== Датчик температры ===")
-print("Текущая температура:", temperature, "°C")
+    def turn_on(self):
+        self.is_on = True
+        print(self.name, "- Light ON")
 
-# Temperature events
-if temperature > 25:
-    print("Событие: Температура слишком высокая!")
-elif temperature < 18:
-    print("Событие: Температура слишком низкая!")
-else:
-    print("Событие: Температура в норме.")
+    def turn_off(self):
+        self.is_on = False
+        print(self.name, "- Light OFF")
 
-# Motion sensor
-motion_detected = True
+    def show_status(self):
+        print("Device:", self.name)
+        print("Type:", self.light_type)
+        print("Status:", "ON" if self.is_on else "OFF")
 
-print("\n=== Датчик движения ===")
 
-if motion_detected:
-    print("Событие: Движение обноружено!")
-else:
-    print("Событие: Движение не обноружено.")
+basic_light = Light("Living Room Light", "Basic")
+secure_light = Light("Entrance Light", "Secure")
+
+print("=== SMART ROOM - WEEK 1 ===")
+
+basic_light.turn_on()
+basic_light.show_status()
+
+print()
+
+secure_light.turn_on()
+secure_light.turn_off()
+secure_light.show_status()
