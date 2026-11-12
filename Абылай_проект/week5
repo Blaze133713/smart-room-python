@@ -1,0 +1,69 @@
+from abc import ABC, abstractmethod
+
+# Повторяем интерфейс климата
+class IClimate(ABC):
+    @abstractmethod
+    def set_temperature(self, temp: float) -> str:
+        pass
+
+    @abstractmethod
+    def get_status(self) -> str:
+        pass
+
+class BasicClimate(IClimate):
+    def __init__(self):
+        self.temp = 21.0
+
+    def set_temperature(self, temp: float) -> str:
+        self.temp = temp
+        return f"BasicClimate: температура установлена на {self.temp}°C."
+
+    def get_status(self) -> str:
+        return f"BasicClimate статус: {self.temp}°C."
+
+class EcoClimate(IClimate):
+    def __init__(self):
+        self.temp = 19.0
+
+    def set_temperature(self, temp: float) -> str:
+        self.temp = temp
+        return f"EcoClimate (эко-режим): температура установлена на {self.temp}°C."
+
+    def get_status(self) -> str:
+        return f"EcoClimate статус: {self.temp}°C."
+
+
+# Абстрактная фабрика семейств устройств (твоя часть для климата)
+class IClimateFactory(ABC):
+    @abstractmethod
+    def create_basic_climate(self) -> IClimate:
+        pass
+
+    @abstractmethod
+    def create_eco_climate(self) -> IClimate:
+        pass
+
+
+# Конкретная фабрика семейств климата
+class RoomClimateFactory(IClimateFactory):
+    def create_basic_climate(self) -> IClimate:
+        return BasicClimate()
+
+    def create_eco_climate(self) -> IClimate:
+        return EcoClimate()
+
+
+# Проверка работы 5-й недели (сборка полного семейства климата)
+if __name__ == "__main__":
+    print("\n--- Проверка Неделя 5: Abstract Factory (Абылай: Семейства климата) ---")
+    
+    climate_factory = RoomClimateFactory()
+    
+    basic_climate = climate_factory.create_basic_climate()
+    eco_climate = climate_factory.create_eco_climate()
+    
+    print(basic_climate.set_temperature(23.5))
+    print(basic_climate.get_status())
+    
+    print(eco_climate.set_temperature(20.0))
+    print(eco_climate.get_status())

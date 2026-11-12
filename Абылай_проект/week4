@@ -1,0 +1,79 @@
+from abc import ABC, abstractmethod
+
+# 1. Абстрактный продукт (Интерфейс климата)
+class IClimate(ABC):
+    @abstractmethod
+    def set_temperature(self, temp: float) -> str:
+        pass
+
+    @abstractmethod
+    def get_status(self) -> str:
+        pass
+
+
+# 2. Конкретные продукты (Варианты климатических систем)
+class StandardClimate(IClimate):
+    def __init__(self):
+        self.temperature = 22.0
+
+    def set_temperature(self, temp: float) -> str:
+        if 16.0 <= temp <= 30.0:
+            self.temperature = temp
+            return f"Стандартный климат: температура установлена на {self.temperature}°C."
+        return "Ошибка: недопустимое значение температуры для стандартного климата (допустимо 16-30°C)."
+
+    def get_status(self) -> str:
+        return f"Стандартный климат работает. Текущая температура: {self.temperature}°C."
+
+
+class EcoClimate(IClimate):
+    def __init__(self):
+        self.temperature = 20.0
+
+    def set_temperature(self, temp: float) -> str:
+        if 18.0 <= temp <= 25.0:
+            self.temperature = temp
+            return f"Эко-климат (энергосбережение): температура установлена на {self.temperature}°C."
+        return "Ошибка: температура вне эко-диапазона (допустимо 18-25°C)."
+
+    def get_status(self) -> str:
+        return f"Эко-климат активен. Текущая температура: {self.temperature}°C."
+
+
+# 3. Создатель (Creator) с фабричным методом
+class ClimateCreator(ABC):
+    @abstractmethod
+    def create_climate(self) -> IClimate:
+        pass
+
+    def operate_climate(self) -> str:
+        """Общая логика создания и проверки допустимых значений климата"""
+        climate = self.create_climate()
+        # Проверяем работу с корректными и некорректными значениями
+        res1 = climate.set_temperature(24.0)
+        res2 = climate.set_temperature(35.0)  # проверка некорректного значения
+        return f"{res1}\n{res2}\n{climate.get_status()}"
+
+
+# 4. Конкретные создатели
+class StandardClimateCreator(ClimateCreator):
+    def create_climate(self) -> IClimate:
+        return StandardClimate()
+
+
+class EcoClimateCreator(ClimateCreator):
+    def create_climate(self) -> IClimate:
+        return EcoClimate()
+
+
+# Проверка работы для 4-й недели
+if __name__ == "__main__":
+    print("--- Проверка Неделя 4: Factory Method (Абылай: Климат) ---")
+    
+    print("\n[Стандартный климат]:")
+    std_creator = StandardClimateCreator()
+    print(std_creator.operate_climate())
+
+    print("\n[Эко-климат]:")
+    eco_creator = EcoClimateCreator()
+    print(eco_creator.operate_climate())
